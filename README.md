@@ -10,7 +10,7 @@
   <strong>2.2.3</strong> &nbsp; · &nbsp; macOS 10.13+ &nbsp; · &nbsp; Intel &amp; Apple Silicon &nbsp; · &nbsp; Offline
 </p>
 <p align="center">
-  <a href="https://github.com/serhii-kolodych/pilnigs-mp3-player/releases"><strong>Download the latest release</strong></a>
+  <a href="https://github.com/serhii-kolodych/pilnigs-mp3-player/tree/main/dist"><strong>Download the latest release</strong></a>
 </p>
 
 ![Dark workspace with a music library on the left, playback controls in the centre, a ten-band equaliser on the right and a waveform below](docs/screenshots/workspace.png)
@@ -19,12 +19,13 @@
 
 ## Install on your Mac
 
-Open the repository’s **Releases** page and choose one download. The source repository intentionally excludes private project notes, audio samples and generated archives. A local checkout creates the installer and portable ZIP in `dist/` after a build.
+Open the repository’s [`dist/` folder](dist/) and choose one of the three ready-to-use downloads. The source repository intentionally excludes private project notes and audio samples. The installer, portable app bundle and portable ZIP are committed there so regular users can download them without building the project.
 
 | Choose | How to open it |
 | --- | --- |
 | **Pilnigs Mp3 Player Install.dmg** | Double-click the disk image. Drag **Pilnigs Mp3 Player** onto **Applications**, eject the disk image, then open **Pilnigs Mp3 Player** from Applications. |
 | **Pilnigs Mp3 Player Portable.zip** | Double-click the ZIP to extract **Pilnigs Mp3 Player Portable.app**. Move the app to a folder of your choice and double-click it. |
+| **Pilnigs Mp3 Player Portable.app** | Download the app bundle folder, move it to a folder of your choice and double-click it. The ZIP is usually more convenient because it preserves the bundle as one download. |
 
 **Why the ZIP?** GitHub displays the `.app` bundle as a folder. The ZIP keeps the app and its executable permissions together in one download. The portable app still stores your library and preferences in your Mac user account.
 
@@ -158,7 +159,7 @@ Expect both architectures, a valid local signature and passing archive checks. F
 
 | Path | Purpose |
 | --- | --- |
-| `dist/` | Ignored local installer, portable app bundle and portable ZIP |
+| `dist/` | Ready-to-download installer, portable app bundle and portable ZIP |
 | [src/](src/) | Objective-C headers and implementations |
 | [build.sh](build.sh) | Compiler flags, bundle version, signing, packaging and verification |
 | [tools/make_icon.m](tools/make_icon.m) | Native icon generator used during the build |

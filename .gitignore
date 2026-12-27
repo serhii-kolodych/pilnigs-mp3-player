@@ -13,11 +13,7 @@
 *.aiff
 *.caf
 *.flac
-*.zip
-*.dmg
-*.app/
-
-# Build output and macOS metadata
+# Local build objects and macOS metadata
 build/
 .DS_Store
 
