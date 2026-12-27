@@ -104,7 +104,7 @@
     NSWindow *w = [[NSWindow alloc] initWithContentRect:frame
                                               styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable
                                                 backing:NSBackingStoreBuffered defer:NO];
-    w.title = @"Easy Player — Quick Sort & Destinations";
+    w.title = @"LocalSongLab — Quick Sort & Destinations";
     w.releasedWhenClosed = NO;
     [w center];
     self.window = w;

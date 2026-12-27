@@ -342,7 +342,7 @@ static NSArray<NSString *> *Migrations(void) {
     NSArray<NSString *> *all = Migrations();
     NSUInteger have = [v.firstObject[@"user_version"] unsignedIntegerValue];
     if (have > all.count) {
-        self.problem = @"The library file was made by a newer version of Easy Player.";
+        self.problem = @"The library file was made by a newer version of LocalSongLab.";
         return NO;
     }
     if (![c execute:@"PRAGMA journal_mode = WAL" args:nil]) return NO;

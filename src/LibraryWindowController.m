@@ -654,7 +654,7 @@ static const CGFloat kSidebar = 200, kTop = 48, kBottom = 48;
 - (void)addFiles:(NSArray<NSURL *> *)urls to:(NSNumber *)listID at:(NSUInteger)row {
     NSArray<NSNumber *> *new = [self.library trackIDsForFiles:urls];
     if (new.count == 0) {
-        [self tell:@"Nothing was added." info:@"There are no songs that Easy Player can play in what you chose."];
+        [self tell:@"Nothing was added." info:@"There are no songs that LocalSongLab can play in what you chose."];
         return;
     }
     NSMutableArray<NSNumber *> *all = [[self.playlists contentsOf:listID] mutableCopy] ?: [NSMutableArray array];
@@ -941,7 +941,7 @@ static const CGFloat kSidebar = 200, kTop = 48, kBottom = 48;
     NSArray<Song *> *songs = self.shown.count ? self.shown : self.songs;
     if (songs.count == 0) return;
     NSSavePanel *sp = [NSSavePanel savePanel];
-    sp.nameFieldStringValue = [NSString stringWithFormat:@"%@.m3u8", self.currentList ? self.currentList.name : @"EasyPlayer"];
+    sp.nameFieldStringValue = [NSString stringWithFormat:@"%@.m3u8", self.currentList ? self.currentList.name : @"LocalSongLab"];
     if ([sp runModal] != NSModalResponseOK || !sp.URL) return;
     NSMutableString *m3u = [NSMutableString stringWithString:@"#EXTM3U\n"];
     for (Song *sg in songs) {

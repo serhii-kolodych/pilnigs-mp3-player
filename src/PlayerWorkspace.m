@@ -332,7 +332,7 @@ static NSImage *CheckIcon(void) {
     self.playerScroll.documentView = [[FlippedView alloc] initWithFrame:self.bounds];
     [self addSubview:self.playerScroll];
     WindowGrip *move = [[WindowGrip alloc] initWithFrame:NSMakeRect(7,6,30,30)];
-    move.toolTip = @"Drag to move Easy Player";
+    move.toolTip = @"Drag to move LocalSongLab";
     [self addSubview:move];
     NSMutableArray *tabs = [NSMutableArray array], *panes = [NSMutableArray array];
     self.groups = @[[DockGroup new],[DockGroup new],[DockGroup new],[DockGroup new]];

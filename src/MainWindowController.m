@@ -56,7 +56,7 @@
     self.window.contentMinSize = NSMakeSize(610,390);
     self.window.releasedWhenClosed = NO;
     self.window.delegate = self;
-    self.window.title = @"Easy Player";
+    self.window.title = @"LocalSongLab";
     self.window.backgroundColor = PlayerBackground();
     self.workspace = [[PlayerWorkspace alloc] initWithFrame:frame target:target];
     self.window.contentView = self.workspace;
@@ -99,7 +99,7 @@
     self.designWindow = [[NSWindow alloc] initWithContentRect:(NSRect){NSZeroPoint,size}
                                                   styleMask:kResizable backing:NSBackingStoreBuffered defer:NO];
     self.designWindow.releasedWhenClosed = NO;
-    self.designWindow.title = @"Easy Player — Edit Screen";
+    self.designWindow.title = @"LocalSongLab — Edit Screen";
     self.designWindow.delegate = self;
     self.designWindow.level = self.window.level;
     self.designWindow.contentMinSize = min;

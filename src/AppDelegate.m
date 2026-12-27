@@ -232,10 +232,10 @@
 - (void)buildMenu {
     NSMenu *bar = [NSMenu new];
 
-    NSMenu *app = [self addMenu:@"Easy Player" to:bar];
+    NSMenu *app = [self addMenu:@"LocalSongLab" to:bar];
     [app addItemWithTitle:@"Choose Folder…" action:@selector(chooseFolder:) keyEquivalent:@"o"].target = self;
     [app addItem:[NSMenuItem separatorItem]];
-    [app addItemWithTitle:@"Quit Easy Player" action:@selector(terminate:) keyEquivalent:@"q"];
+    [app addItemWithTitle:@"Quit LocalSongLab" action:@selector(terminate:) keyEquivalent:@"q"];
 
     // No target: these go to whatever is selected (a text field, the screen editor, library, or AppDelegate undo).
     NSMenu *edit = [self addMenu:@"Edit" to:bar];

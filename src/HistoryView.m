@@ -62,7 +62,7 @@
     NSWindow *w = [[NSWindow alloc] initWithContentRect:frame
                                               styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable
                                                 backing:NSBackingStoreBuffered defer:NO];
-    w.title = @"Easy Player — History & Recovery";
+    w.title = @"LocalSongLab — History & Recovery";
     w.minSize = NSMakeSize(772, 400);
     w.releasedWhenClosed = NO;
     [w center];
@@ -297,7 +297,7 @@
 - (void)exportCSV:(id)sender {
     NSSavePanel *sp = [NSSavePanel savePanel];
     sp.allowedFileTypes = @[@"csv"];
-    sp.nameFieldStringValue = @"EasyPlayer-History.csv";
+    sp.nameFieldStringValue = @"LocalSongLab-History.csv";
     sp.prompt = @"Export CSV";
     [sp beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse r) {
         if (r != NSModalResponseOK || !sp.URL) return;
