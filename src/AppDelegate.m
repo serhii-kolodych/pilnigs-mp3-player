@@ -262,51 +262,57 @@
     NSMenuItem *repeat = [lib addItemWithTitle:@"Repeat" action:@selector(toggleRepeat:) keyEquivalent:@"r"];
     for (NSMenuItem *i in @[shuffle, repeat]) { i.target = self; i.keyEquivalentModifierMask = optCmd; }
 
-    NSMenu *org = [self addMenu:@"Organise" to:bar];
-    [org addItemWithTitle:@"Quick Sort & Destinations…" action:@selector(showOrganiser:) keyEquivalent:@"k"].target = self;
-    [org addItemWithTitle:@"Show History…" action:@selector(showHistory:) keyEquivalent:@"y"].target = self;
-    [org addItem:[NSMenuItem separatorItem]];
-    [org addItemWithTitle:@"Mark as Favourite" action:@selector(toggleFavourite:) keyEquivalent:@""].target = self;
-    [org addItemWithTitle:@"Move to Rejected" action:@selector(deleteCurrent:) keyEquivalent:@""].target = self;
-    [org addItemWithTitle:@"Undo Last Sort Action" action:@selector(undoDelete:) keyEquivalent:@""].target = self;
-    [org addItem:[NSMenuItem separatorItem]];
-    [org addItemWithTitle:@"Automatically Play Next After Sorting" action:@selector(toggleAutoPlayNext:) keyEquivalent:@""].target = self;
-    [org addItemWithTitle:@"Reset Sorting Session" action:@selector(resetSortSession:) keyEquivalent:@""].target = self;
+    NSMenu *audioEditorMenu = [self addMenu:@"Audio Editor" to:bar];
+    NSMenuItem *openEd = [audioEditorMenu addItemWithTitle:@"Open Audio Editor…" action:@selector(showEditor:) keyEquivalent:@"a"];
+    openEd.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagShift;
+    openEd.target = self;
+    self.shortcutMenuItems[@"showEditor"] = openEd;
+    [audioEditorMenu addItemWithTitle:@"Trim Selection" action:@selector(editorTrim:) keyEquivalent:@"t"].target = self;
+    NSMenuItem *expEd = [audioEditorMenu addItemWithTitle:@"Export Edited Audio…" action:@selector(editorExport:) keyEquivalent:@"e"];
+    expEd.target = self;
+    self.shortcutMenuItems[@"exportEditor"] = expEd;
 
-    NSMenu *soundMenu = [self addMenu:@"Sound" to:bar];
-    NSMenuItem *fxItem = [soundMenu addItemWithTitle:@"Audio Effects…" action:@selector(showEffects:) keyEquivalent:@"e"];
+    NSMenu *effectsMenu = [self addMenu:@"Audio Effects" to:bar];
+    NSMenuItem *fxItem = [effectsMenu addItemWithTitle:@"Open Audio Effects…" action:@selector(showEffects:) keyEquivalent:@"e"];
     fxItem.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagOption;
     fxItem.target = self;
     self.shortcutMenuItems[@"showEffects"] = fxItem;
-    NSMenuItem *songHist = [soundMenu addItemWithTitle:@"Song Effects History…" action:@selector(showSongEffectsHistory:) keyEquivalent:@"h"];
+    NSMenuItem *songHist = [effectsMenu addItemWithTitle:@"Song Effects History…" action:@selector(showSongEffectsHistory:) keyEquivalent:@"h"];
     songHist.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagShift;
     songHist.target = self;
-    [soundMenu addItem:[NSMenuItem separatorItem]];
-    [soundMenu addItemWithTitle:@"Enable Equaliser" action:@selector(toggleEQ:) keyEquivalent:@""].target = self;
-    [soundMenu addItemWithTitle:@"Automatic Loudness Normalisation" action:@selector(toggleNormalisation:) keyEquivalent:@""].target = self;
-    [soundMenu addItemWithTitle:@"Reset Sound to Flat" action:@selector(resetSoundToFlat:) keyEquivalent:@""].target = self;
+    [effectsMenu addItem:[NSMenuItem separatorItem]];
+    [effectsMenu addItemWithTitle:@"Enable Equaliser" action:@selector(toggleEQ:) keyEquivalent:@""].target = self;
+    [effectsMenu addItemWithTitle:@"Automatic Loudness Normalisation" action:@selector(toggleNormalisation:) keyEquivalent:@""].target = self;
+    [effectsMenu addItemWithTitle:@"Reset Sound to Flat" action:@selector(resetSoundToFlat:) keyEquivalent:@""].target = self;
 
-    NSMenu *screen = [self addMenu:@"Screen" to:bar];
-    NSMenuItem *change = [screen addItemWithTitle:@"Edit Screen…" action:@selector(editScreen:) keyEquivalent:@"e"];
-    change.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagShift;
-    change.target = self;
+    NSMenu *toolsMenu = [self addMenu:@"Tools" to:bar];
+    NSMenuItem *organiseRoot = [toolsMenu addItemWithTitle:@"Organise Music" action:NULL keyEquivalent:@""];
+    organiseRoot.submenu = [NSMenu new];
+    [organiseRoot.submenu addItemWithTitle:@"Quick Sort & Destinations…" action:@selector(showOrganiser:) keyEquivalent:@"k"].target = self;
+    [organiseRoot.submenu addItemWithTitle:@"Show History…" action:@selector(showHistory:) keyEquivalent:@"y"].target = self;
+    [organiseRoot.submenu addItem:[NSMenuItem separatorItem]];
+    [organiseRoot.submenu addItemWithTitle:@"Mark as Favourite" action:@selector(toggleFavourite:) keyEquivalent:@""].target = self;
+    [organiseRoot.submenu addItemWithTitle:@"Move to Rejected" action:@selector(deleteCurrent:) keyEquivalent:@""].target = self;
+    [organiseRoot.submenu addItemWithTitle:@"Undo Last Sort Action" action:@selector(undoDelete:) keyEquivalent:@""].target = self;
+    [organiseRoot.submenu addItem:[NSMenuItem separatorItem]];
+    [organiseRoot.submenu addItemWithTitle:@"Automatically Play Next After Sorting" action:@selector(toggleAutoPlayNext:) keyEquivalent:@""].target = self;
+    [organiseRoot.submenu addItemWithTitle:@"Reset Sorting Session" action:@selector(resetSortSession:) keyEquivalent:@""].target = self;
 
-    NSMenu *playMenu = [self addMenu:@"Playback" to:bar];
-    NSMenuItem *qpItem = [playMenu addItemWithTitle:@"Quick Preview Mode" action:@selector(toggleQuickPreview:) keyEquivalent:@"p"];
+    NSMenuItem *qpItem = [toolsMenu addItemWithTitle:@"Quick Preview Mode" action:@selector(toggleQuickPreview:) keyEquivalent:@"p"];
     qpItem.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagShift;
     qpItem.target = self;
     self.shortcutMenuItems[@"quickPreview"] = qpItem;
-    [playMenu addItemWithTitle:@"Three-Part Quick Preview (Intro / Mid / End)" action:@selector(toggleThreePartPreview:) keyEquivalent:@""].target = self;
-    [playMenu addItem:[NSMenuItem separatorItem]];
-    [playMenu addItemWithTitle:@"Set A–B Repeat Start (Point A)" action:@selector(setABPointA:) keyEquivalent:@"["].target = self;
-    [playMenu addItemWithTitle:@"Set A–B Repeat End (Point B)" action:@selector(setABPointB:) keyEquivalent:@"]"].target = self;
-    [playMenu addItemWithTitle:@"Clear A–B Repeat" action:@selector(clearABRepeat:) keyEquivalent:@"\\"].target = self;
-    [playMenu addItem:[NSMenuItem separatorItem]];
-    NSMenuItem *bmItem = [playMenu addItemWithTitle:@"Bookmarks & Notes…" action:@selector(showBookmarks:) keyEquivalent:@"b"];
+    [toolsMenu addItemWithTitle:@"Three-Part Quick Preview (Intro / Mid / End)" action:@selector(toggleThreePartPreview:) keyEquivalent:@""].target = self;
+    [toolsMenu addItem:[NSMenuItem separatorItem]];
+    [toolsMenu addItemWithTitle:@"Set A–B Repeat Start (Point A)" action:@selector(setABPointA:) keyEquivalent:@"["].target = self;
+    [toolsMenu addItemWithTitle:@"Set A–B Repeat End (Point B)" action:@selector(setABPointB:) keyEquivalent:@"]"].target = self;
+    [toolsMenu addItemWithTitle:@"Clear A–B Repeat" action:@selector(clearABRepeat:) keyEquivalent:@"\\"].target = self;
+    [toolsMenu addItem:[NSMenuItem separatorItem]];
+    NSMenuItem *bmItem = [toolsMenu addItemWithTitle:@"Bookmarks & Notes…" action:@selector(showBookmarks:) keyEquivalent:@"b"];
     bmItem.target = self;
     self.shortcutMenuItems[@"showBookmarks"] = bmItem;
-    [playMenu addItemWithTitle:@"Gapless Playback" action:@selector(toggleGapless:) keyEquivalent:@""].target = self;
-    NSMenuItem *sleepRoot = [playMenu addItemWithTitle:@"Sleep Timer" action:NULL keyEquivalent:@""];
+    [toolsMenu addItemWithTitle:@"Gapless Playback" action:@selector(toggleGapless:) keyEquivalent:@""].target = self;
+    NSMenuItem *sleepRoot = [toolsMenu addItemWithTitle:@"Sleep Timer" action:NULL keyEquivalent:@""];
     sleepRoot.submenu = [NSMenu new];
     [sleepRoot.submenu addItemWithTitle:@"Off" action:@selector(sleepTimerOff:) keyEquivalent:@""].target = self;
     [sleepRoot.submenu addItemWithTitle:@"Stop After Current Song" action:@selector(sleepTimerAfterSong:) keyEquivalent:@""].target = self;
@@ -317,17 +323,6 @@
         si.tag = mins.integerValue;
     }
 
-    NSMenu *edMenu = [self addMenu:@"Editor" to:bar];
-    NSMenuItem *openEd = [edMenu addItemWithTitle:@"Open Audio Editor…" action:@selector(showEditor:) keyEquivalent:@"a"];
-    openEd.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagShift;
-    openEd.target = self;
-    self.shortcutMenuItems[@"showEditor"] = openEd;
-    [edMenu addItemWithTitle:@"Trim Selection" action:@selector(editorTrim:) keyEquivalent:@"t"].target = self;
-    NSMenuItem *expEd = [edMenu addItemWithTitle:@"Export Edited Audio…" action:@selector(editorExport:) keyEquivalent:@"e"];
-    expEd.target = self;
-    self.shortcutMenuItems[@"exportEditor"] = expEd;
-
-    NSMenu *toolsMenu = [self addMenu:@"Tools" to:bar];
     NSMenuItem *dupItem = [toolsMenu addItemWithTitle:@"Duplicate Finder…" action:@selector(showDuplicates:) keyEquivalent:@"d"];
     dupItem.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagShift;
     dupItem.target = self;
@@ -345,6 +340,11 @@
     [toolsMenu addItemWithTitle:@"Keyboard Shortcuts…" action:@selector(showShortcuts:) keyEquivalent:@""].target = self;
 
     NSMenu *viewMenu = [self addMenu:@"View" to:bar];
+    NSMenuItem *screenRoot = [viewMenu addItemWithTitle:@"Screen Layout" action:NULL keyEquivalent:@""];
+    screenRoot.submenu = [NSMenu new];
+    NSMenuItem *change = [screenRoot.submenu addItemWithTitle:@"Edit Screen…" action:@selector(editScreen:) keyEquivalent:@"e"];
+    change.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagShift;
+    change.target = self;
     [viewMenu addItemWithTitle:@"Simple Mode" action:@selector(modeSimple:) keyEquivalent:@"1"].target = self;
     [viewMenu addItemWithTitle:@"Library Mode" action:@selector(modeLibrary:) keyEquivalent:@"2"].target = self;
     [viewMenu addItemWithTitle:@"Editor Mode" action:@selector(modeEditor:) keyEquivalent:@"3"].target = self;
