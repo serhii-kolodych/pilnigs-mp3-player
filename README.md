@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="docs/screenshots/icon.png" width="92" alt="LocalSongLab icon">
+  <img src="docs/screenshots/icon.png" width="92" alt="Pilnigs Mp3 Player icon">
 </p>
-<h1 align="center">LocalSongLab</h1>
+<h1 align="center">Pilnigs Mp3 Player</h1>
 <p align="center">
   <strong>Listen, organise and trim your local music on Mac.</strong><br>
   Open a folder, build a playlist for a USB drive, or cut a long intro while the next song plays.
@@ -10,7 +10,7 @@
   <strong>2.2.3</strong> &nbsp; · &nbsp; macOS 10.13+ &nbsp; · &nbsp; Intel &amp; Apple Silicon &nbsp; · &nbsp; Offline
 </p>
 <p align="center">
-  <a href="https://github.com/serhii-kolodych/local-song-lab/releases"><strong>Download the latest release</strong></a>
+  <a href="https://github.com/serhii-kolodych/pilnigs-mp3-player/releases"><strong>Download the latest release</strong></a>
 </p>
 
 ![Dark workspace with a music library on the left, playback controls in the centre, a ten-band equaliser on the right and a waveform below](docs/screenshots/workspace.png)
@@ -23,8 +23,8 @@ Open the repository’s **Releases** page and choose one download. The source re
 
 | Choose | How to open it |
 | --- | --- |
-| **LocalSongLab Install.dmg** | Double-click the disk image. Drag **LocalSongLab** onto **Applications**, eject the disk image, then open **LocalSongLab** from Applications. |
-| **LocalSongLab Portable.zip** | Double-click the ZIP to extract **LocalSongLab Portable.app**. Move the app to a folder of your choice and double-click it. |
+| **Pilnigs Mp3 Player Install.dmg** | Double-click the disk image. Drag **Pilnigs Mp3 Player** onto **Applications**, eject the disk image, then open **Pilnigs Mp3 Player** from Applications. |
+| **Pilnigs Mp3 Player Portable.zip** | Double-click the ZIP to extract **Pilnigs Mp3 Player Portable.app**. Move the app to a folder of your choice and double-click it. |
 
 **Why the ZIP?** GitHub displays the `.app` bundle as a folder. The ZIP keeps the app and its executable permissions together in one download. The portable app still stores your library and preferences in your Mac user account.
 
@@ -32,7 +32,7 @@ This community build uses an ad hoc signature. macOS may ask you to review the a
 
 ## Play your first song
 
-1. Click **Choose Folder** and pick a music folder or USB drive. LocalSongLab scans its subfolders and starts playback.
+1. Click **Choose Folder** and pick a music folder or USB drive. Pilnigs Mp3 Player scans its subfolders and starts playback.
 2. Use **Previous**, **Play/Pause** and **Next**. Drag the progress bar to jump to a different part. **Stop** in the top toolbar returns to the beginning.
 3. Open **Library** to search and sort your tracks. Choose **View → Simple Mode** to return to the large buttons.
 
@@ -77,7 +77,7 @@ You can play, stop or skip tracks while saving. The update stays attached to the
 
 **Formats.** Play MP3, M4A, M4B, AAC, WAV, AIF/AIFF, CAF and FLAC. Export a copy as WAV, AIFF, CAF or M4A (AAC or Apple Lossless). Updating a FLAC file is also supported. Re-encoding can change audio quality and embedded tags.
 
-**MP3 saving.** Playback works out of the box. Updating an MP3 or exporting a new MP3 requires the separately installed LAME encoder. With [Homebrew](https://brew.sh/), run `brew install lame` in Terminal. LocalSongLab looks in `/opt/homebrew/bin/lame` and `/usr/local/bin/lame`.
+**MP3 saving.** Playback works out of the box. Updating an MP3 or exporting a new MP3 requires the separately installed LAME encoder. With [Homebrew](https://brew.sh/), run `brew install lame` in Terminal. Pilnigs Mp3 Player looks in `/opt/homebrew/bin/lame` and `/usr/local/bin/lame`.
 
 ## Keyboard shortcuts
 
@@ -98,15 +98,15 @@ You can play, stop or skip tracks while saving. The update stays attached to the
 
 ## For developers
 
-LocalSongLab is a native Objective-C and AppKit application. A shell script builds the app with Clang and the macOS SDK. Use a Mac with current Xcode Command Line Tools, Git and a toolchain that supports both Intel and Apple Silicon.
+Pilnigs Mp3 Player is a native Objective-C and AppKit application. A shell script builds the app with Clang and the macOS SDK. Use a Mac with current Xcode Command Line Tools, Git and a toolchain that supports both Intel and Apple Silicon.
 
 ### Get the source
 
 Install the tools once if needed with `xcode-select --install`. After installation, clone the repository.
 
 ```bash
-git clone https://github.com/serhii-kolodych/local-song-lab.git
-cd local-song-lab
+git clone https://github.com/serhii-kolodych/pilnigs-mp3-player.git
+cd pilnigs-mp3-player
 ```
 
 For an existing checkout, run these from its root. Review local changes first, especially rebuilt files under `dist/`.
@@ -119,36 +119,36 @@ git pull --ff-only origin main
 
 ### Publish this prepared checkout
 
-Create an empty public GitHub repository named **local-song-lab**. Leave its README, license and Git initialization unchecked because this checkout already contains its first commit. Then run:
+Create an empty public GitHub repository named **pilnigs-mp3-player**. Leave its README, license and Git initialization unchecked because this checkout already contains its first commit. Then run:
 
 ```bash
-cd /path/to/local-song-lab
-git remote add origin https://github.com/serhii-kolodych/local-song-lab.git
+cd /path/to/pilnigs-mp3-player
+git remote add origin https://github.com/serhii-kolodych/pilnigs-mp3-player.git
 git push -u origin main
 ```
 
-The private working tree has a different Git repository and keeps `0_rules_mp3_easy_player.md`. Do not add that file to this public checkout. Do not force-push this independent history over the older `mp3-player` repository.
+The private working tree has a different Git repository and keeps `0_rules_pilnigs_mp3_player.md`. Do not add that file to this public checkout. Do not force-push this independent history over the older `mp3-player` repository.
 
 ### Build and run
 
 ```bash
 ./build.sh
-open "dist/LocalSongLab Portable.app"
+open "dist/Pilnigs Mp3 Player Portable.app"
 ```
 
-The script compiles every `src/*.m` with ARC for `x86_64` and `arm64`, links Apple frameworks and SQLite, generates the icon, signs the bundle ad hoc and builds the DMG and ZIP. It verifies the staged artifacts before replacing the three release items in `dist/`. The installer contains `LocalSongLab.app` and an Applications shortcut. The ZIP contains `LocalSongLab Portable.app`.
+The script compiles every `src/*.m` with ARC for `x86_64` and `arm64`, links Apple frameworks and SQLite, generates the icon, signs the bundle ad hoc and builds the DMG and ZIP. It verifies the staged artifacts before replacing the three release items in `dist/`. The installer contains `Pilnigs Mp3 Player.app` and an Applications shortcut. The ZIP contains `Pilnigs Mp3 Player Portable.app`.
 
 To rebuild from scratch, run `./build.sh` again. It recreates the object files and release staging directories.
 
 ### Verify a build
 
 ```bash
-app="dist/LocalSongLab Portable.app"
+app="dist/Pilnigs Mp3 Player Portable.app"
 plutil -p "$app/Contents/Info.plist"
 lipo -archs "$app/Contents/MacOS/EasyPlayer"
 codesign --verify --deep --strict --verbose=2 "$app"
-hdiutil verify "dist/LocalSongLab Install.dmg"
-unzip -tq "dist/LocalSongLab Portable.zip"
+hdiutil verify "dist/Pilnigs Mp3 Player Install.dmg"
+unzip -tq "dist/Pilnigs Mp3 Player Portable.zip"
 git diff --check
 ```
 
@@ -164,7 +164,7 @@ Expect both architectures, a valid local signature and passing archive checks. F
 | [tools/make_icon.m](tools/make_icon.m) | Native icon generator used during the build |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Runtime design, storage and file update flow |
 | [docs/screenshots/](docs/screenshots/) | App icon and screenshots used in this guide |
-| `0_rules_mp3_easy_player.md` | Private local specification and work journal. It is intentionally excluded from this public repository. |
+| `0_rules_pilnigs_mp3_player.md` | Private local specification and work journal. It is intentionally excluded from this public repository. |
 | `build/` | Ignored object files, icon assets, disk image staging and release staging |
 
 ### Where to start in the code

@@ -1,4 +1,4 @@
-# How LocalSongLab works
+# How Pilnigs Mp3 Player works
 
 [README](../README.md) · Source files in `src/` · Build instructions in [README](../README.md#for-developers)
 
@@ -47,4 +47,4 @@ The current schema is migration 5. Append migrations to the numbered list in `Da
 
 ## Building
 
-Use the [build and verification commands](../README.md#build-and-run). The installer and portable filenames are defined in `build.sh`. The app inside the disk image is named LocalSongLab. The portable ZIP preserves the complete app bundle for browser downloads.
+Use the [build and verification commands](../README.md#build-and-run). The installer and portable filenames are defined in `build.sh`. The app inside the disk image is named Pilnigs Mp3 Player. The portable ZIP preserves the complete app bundle for browser downloads.

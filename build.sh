@@ -3,9 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-APP_NAME="LocalSongLab"
-INSTALLER="LocalSongLab Install.dmg"
-PORTABLE="LocalSongLab Portable"
+APP_NAME="Pilnigs Mp3 Player"
+INSTALLER="Pilnigs Mp3 Player Install.dmg"
+PORTABLE="Pilnigs Mp3 Player Portable"
 MIN_OS="10.13"
 BUILD="build"
 DIST="$BUILD/release"
@@ -51,7 +51,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>LSMinimumSystemVersion</key><string>$MIN_OS</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSPrincipalClass</key><string>NSApplication</string>
-  <key>NSRemovableVolumesUsageDescription</key><string>LocalSongLab plays and deletes songs on your USB drive.</string>
+  <key>NSRemovableVolumesUsageDescription</key><string>Pilnigs Mp3 Player plays and deletes songs on your USB drive.</string>
 </dict>
 </plist>
 PLIST

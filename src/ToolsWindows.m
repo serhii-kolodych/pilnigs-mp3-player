@@ -173,7 +173,7 @@
     NSWindow *w = [[NSWindow alloc] initWithContentRect:NSMakeRect(0, 0, W, H)
                                               styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable
                                                 backing:NSBackingStoreBuffered defer:NO];
-    w.title = @"LocalSongLab Mini";
+    w.title = @"Pilnigs Mp3 Player Mini";
     w.delegate = self;
     w.releasedWhenClosed = NO;
     w.level = NSFloatingWindowLevel;

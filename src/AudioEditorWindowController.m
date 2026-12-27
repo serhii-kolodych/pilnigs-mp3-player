@@ -947,7 +947,7 @@ static const CGFloat kEdHeight = 560.0;
     BOOL refreshed = [self.player reloadRenderedSong:destination effects:job.effects duration:job.outputDuration];
     NSURL *reveal = update ? job.backup : destination;
     NSString *info = update ? @"The original is in .Easy Player Backups beside the song." : destination.path;
-    if (!refreshed) info = @"The file was written, but LocalSongLab could not refresh the library or playback.";
+    if (!refreshed) info = @"The file was written, but Pilnigs Mp3 Player could not refresh the library or playback.";
     NSString *title = [NSString stringWithFormat:@"%@ — %@",update ? @"Song updated" : @"Export complete",destination.lastPathComponent];
     [self.workspace showNotice:NoticeComplete title:title detail:info actionTitle:update ? @"Show Backup" : @"Show in Finder" action:^{
         [NSWorkspace.sharedWorkspace activateFileViewerSelectingURLs:@[reveal]];
