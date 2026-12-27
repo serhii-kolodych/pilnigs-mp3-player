@@ -1,0 +1,26 @@
+# Public source repository
+
+# Private project notes
+0_rules*.md
+
+# Local audio and generated release files
+*.mp3
+*.wav
+*.m4a
+*.m4b
+*.aac
+*.aif
+*.aiff
+*.caf
+*.flac
+*.zip
+*.dmg
+*.app/
+
+# Build output and macOS metadata
+build/
+.DS_Store
+
+# Local editor and test files
+*.swp
+*.orig
