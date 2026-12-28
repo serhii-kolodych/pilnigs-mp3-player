@@ -1,0 +1,17 @@
+name: macOS player tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test library, audio editing, playback and AppKit layout
+        run: bash tests/run.sh
+      - name: Build and verify the universal app, DMG and ZIP
+        run: bash build.sh
