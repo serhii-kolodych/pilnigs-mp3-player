@@ -58,7 +58,7 @@ This community build uses an ad hoc signature. macOS may ask you to review the a
 
 - **Mini Player** hides the full window. Choose **Full Player** to return to the same song and position.
 - **Library**, **Audio Editor** and **Audio Effects** can share any edge. Use each panel’s edge icons to move it, the arrows to reorder it, and the dividers to resize it. Switch between a vertical stack and a horizontal row.
-- **Screen → Edit Screen** opens the layout designer in a separate window. Add controls, resize them and save your layout. For a quick size change, use **⌘+** or **⌘−**.
+- **View → Screen Layout → Edit Screen** opens the layout designer in a separate window. Add controls, resize them and save your layout. Use **⌘+** or **⌘−** to zoom the player and **⌘0** to reset it. Narrow panes scroll to keep controls readable.
 - **View → Appearance** offers Light, Dark and Follow System.
 
 
@@ -72,6 +72,15 @@ Create a playlist in **Library** and add songs from different folders. Drag rows
 
 
 Choose **Copy as 001, 002…** to create numbered copies on your drive. This helps devices that play tracks in filename order. **Rename to 001, 002…** changes the original filenames in place.
+
+## Run the tests
+
+On a Mac with Xcode Command Line Tools, run `bash tests/run.sh` from the repository root.
+The suite builds the app sources with a test entry point, creates short noise recordings and a temporary SQLite library, then checks library operations, editing, export, backup recovery, playback state and window layouts.
+Pass an existing folder as an absolute path to save AppKit captures there.
+
+GitHub Actions runs the suite and builds the universal app, DMG and ZIP on pushes and pull requests.
+For release testing, also listen through real audio devices, try media keys, switch displays, drag files from Finder, test USB disconnection and install the DMG on a second Mac.
 
 ## License
 

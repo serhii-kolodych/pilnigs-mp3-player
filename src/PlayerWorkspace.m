@@ -167,7 +167,8 @@ static NSImage *CheckIcon(void) {
     if (!scroll || !self.arrange) return;
     for (int pass = 0; pass < 3; pass++) {
         NSSize room = scroll.contentSize;
-        CGFloat scale = MAX(.76, MIN(1,room.width/self.minimumWidth));
+        // Keep panel labels near their native size. Narrow panes can scroll.
+        CGFloat scale = MAX(.94, MIN(1,room.width/self.minimumWidth));
         CGFloat width = MAX(room.width,ceil(self.minimumWidth*scale));
         room = NSMakeSize(width/scale,room.height/scale);
         CGFloat height = self.arrange(room);
@@ -357,7 +358,7 @@ static NSImage *CheckIcon(void) {
     self.zoomMinus = [self button:@"−" action:@selector(zoomOut:)];
     self.zoomMinus.toolTip = @"Smaller player buttons (⌘−)";
     self.zoomReset = [self button:@"100%" action:@selector(resetZoom:)];
-    self.zoomReset.toolTip = @"Fit player to available space (⌘0)";
+    self.zoomReset.toolTip = @"Reset player size (⌘0)";
     self.zoomPlus = [self button:@"+" action:@selector(zoomIn:)];
     self.zoomPlus.toolTip = @"Larger player buttons (⌘+)";
     self.mini = [self button:@"Mini Player" action:@selector(showMiniPlayer:)];
@@ -592,8 +593,9 @@ static NSImage *CheckIcon(void) {
     if (newEdge && !(self.window.styleMask & NSWindowStyleMaskFullScreen) && !NSIsEmptyRect(room)) {
         NSRect f = old;
         BOOL side = pane.edge == DockLeft || pane.edge == DockRight;
-        f.size.width = MIN(NSWidth(room), NSWidth(old) + (side ? self.groups[pane.edge].size : 0));
-        f.size.height = MIN(NSHeight(room), NSHeight(old) + (side ? 0 : self.groups[pane.edge].size));
+        CGFloat extent = self.groups[pane.edge].size * NSWidth(self.frame) / MAX(1,NSWidth(self.bounds));
+        f.size.width = MIN(NSWidth(room), NSWidth(old) + (side ? extent : 0));
+        f.size.height = MIN(NSHeight(room), NSHeight(old) + (side ? 0 : extent));
         f.origin.x = MAX(NSMinX(room), MIN(NSMaxX(room)-NSWidth(f), NSMidX(old)-NSWidth(f)/2));
         f.origin.y = MAX(NSMinY(room), NSMaxY(old)-NSHeight(f));
         [self.window setFrame:NSIntegralRect(f) display:YES];
@@ -786,9 +788,30 @@ static NSImage *CheckIcon(void) {
         if (sameSize) [pane resizeSubviewsWithOldSize:rect.size];
     }
 }
+- (void)setFrameSize:(NSSize)size {
+    // AppKit can preserve an existing bounds transform after the resize callback.
+    [super setFrameSize:size];
+    [self arrange];
+}
 - (void)resizeSubviewsWithOldSize:(NSSize)old { [self arrange]; }
 - (void)arrange {
     if (!self.playerView) return;
+    // Work in points so Retina backing pixels never trigger a second zoom.
+    NSSize size = self.frame.size;
+    NSSize display = self.window.screen.frame.size;
+    CGFloat displayScale = MIN(display.width / 1920, display.height / 1200);
+    CGFloat windowScale = MIN(size.width / 1800, size.height / 1080);
+    // Reserve room for the default player and each open dock before magnifying.
+    CGFloat neededWidth = 980, neededHeight = 712;
+    for (DockEdge edge = DockLeft; edge <= DockBottom; edge++) {
+        if (![self visiblePanes:edge].count) continue;
+        if (edge == DockLeft || edge == DockRight) neededWidth += self.groups[edge].size + grip;
+        else neededHeight += self.groups[edge].size + grip;
+    }
+    CGFloat capacity = MIN(size.width / neededWidth, size.height / neededHeight);
+    CGFloat uiScale = MIN(2, MAX(1, MAX(windowScale, MIN(displayScale, capacity))));
+    NSSize logical = NSMakeSize(size.width / uiScale, size.height / uiScale);
+    if (!NSEqualSizes(self.bounds.size, logical)) [self setBoundsSize:logical];
     [self arrangeToolbar];
     NSRect room = NSMakeRect(0,barHeight,NSWidth(self.bounds),MAX(0,NSHeight(self.bounds)-barHeight));
     for (DockPane *pane in self.panes) {
@@ -823,11 +846,16 @@ static NSImage *CheckIcon(void) {
 }
 - (void)fitPlayer {
     CGFloat zoom = pow(1.12,self.zoomSteps);
-    self.zoomReset.title = [NSString stringWithFormat:@"%.0f%%",zoom*100];
     NSView *doc = self.playerScroll.documentView;
     NSSize area = self.playerScroll.frame.size;
     CGFloat fit = MIN(area.width/self.page.width,area.height/self.page.height);
-    CGFloat scale = fit * zoom;
+    // Avoid shrinking a 980-point player to a few hundred points when docks open.
+    // The existing scroll view keeps every control reachable, including custom layouts.
+    CGFloat base = MAX(.68, fit);
+    CGFloat scale = MAX(.65, base * zoom);
+    self.zoomReset.title = [NSString stringWithFormat:@"%.0f%%",100 * scale / base];
+    self.zoomMinus.enabled = scale > .65 && self.zoomSteps > -5;
+    self.zoomPlus.enabled = self.zoomSteps < 7;
     NSSize scaled = NSMakeSize(self.page.width*scale,self.page.height*scale);
     // Account for legacy scrollbars on Macs configured to always show them.
     CGFloat bar = [NSScroller scrollerWidthForControlSize:NSControlSizeRegular scrollerStyle:self.playerScroll.scrollerStyle];
@@ -835,12 +863,19 @@ static NSImage *CheckIcon(void) {
         if (round(scaled.height) > area.height) area.width -= bar;
         if (round(scaled.width) > area.width) area.height -= bar;
     }
-    doc.frame = NSMakeRect(0,0,MAX(area.width,round(scaled.width)),MAX(area.height,round(scaled.height)));
+    doc.frame = NSMakeRect(0,0,MAX(area.width,ceil(scaled.width)),MAX(area.height,ceil(scaled.height)));
     self.playerView.frame = NSMakeRect(floor((NSWidth(doc.frame)-scaled.width)/2),floor((NSHeight(doc.frame)-scaled.height)/2),
                                        scaled.width,scaled.height);
     self.playerView.bounds = (NSRect){NSZeroPoint,self.page};
 }
 - (void)adjustZoom:(NSInteger)steps {
+    if (steps < 0 && !self.zoomMinus.enabled) return;
+    if (steps > 0 && self.zoomSteps < 0 && !self.zoomMinus.enabled) {
+        // A smaller viewport may have clamped several zoom steps to the same size.
+        NSSize room = self.playerScroll.frame.size;
+        CGFloat base = MAX(.68, MIN(room.width/self.page.width, room.height/self.page.height));
+        self.zoomSteps = MAX(self.zoomSteps, (NSInteger)floor(log(.65/base)/log(1.12)));
+    }
     self.zoomSteps = steps ? MAX(-5,MIN(7,self.zoomSteps+steps)) : 0;
     [NSUserDefaults.standardUserDefaults setInteger:self.zoomSteps forKey:@"playerZoomSteps"];
     [self fitPlayer];

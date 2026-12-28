@@ -51,7 +51,9 @@
 
     NSSize most = [NSWindow contentRectForFrameRect:NSScreen.mainScreen.visibleFrame styleMask:kResizable].size;
     NSSize page = self.screen.pageSize;
-    NSRect frame = NSMakeRect(0,0,MIN(most.width,MAX(610,page.width)),MIN(most.height,MAX(390,page.height+42)));
+    CGFloat initialScale = MIN(2, MAX(1, MIN(most.width / 1920, most.height / 1200)));
+    NSRect frame = NSMakeRect(0,0,MIN(most.width,MAX(610,page.width * initialScale)),
+                             MIN(most.height,MAX(390,(page.height + 42) * initialScale)));
     self.window = [[PlaybackWindow alloc] initWithContentRect:frame styleMask:kResizable backing:NSBackingStoreBuffered defer:NO];
     self.window.contentMinSize = NSMakeSize(610,390);
     self.window.releasedWhenClosed = NO;
