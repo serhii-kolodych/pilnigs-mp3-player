@@ -120,6 +120,24 @@ void TestWorkspace(PlayerController *player, LibraryWindowController *library,
         [window setContentSize:NSMakeSize(3840,2350)];
         [workspace setFrameSize:NSMakeSize(3840,2350)];
         Capture(workspace, captures, @"large.png");
+        [window setContentSize:NSMakeSize(1800,1200)];
+        [workspace setFrameSize:NSMakeSize(1800,1200)];
+        Capture(workspace, captures, @"workspace-wide.png");
+        window.appearance = [NSAppearance appearanceNamed:NSAppearanceNameDarkAqua];
+        Capture(workspace, captures, @"workspace-dark.png");
+        window.appearance = [NSAppearance appearanceNamed:NSAppearanceNameAqua];
+        NSArray *panes = [workspace valueForKey:@"panes"];
+        for (NSInteger index = 0; index < PanelCount; index++) {
+            NSSegmentedControl *positions = [panes[index] valueForKey:@"positions"];
+            positions.selectedSegment = 3;
+            [NSApp sendAction:NSSelectorFromString(@"dock:") to:workspace from:positions];
+        }
+        NSArray *groups = [workspace valueForKey:@"groups"];
+        [groups[3] setValue:@NO forKey:@"horizontal"];
+        [groups[3] setValue:@1750 forKey:@"size"];
+        [window setContentSize:NSMakeSize(700,2450)];
+        [workspace setFrameSize:NSMakeSize(700,2450)];
+        Capture(workspace, captures, @"workspace-stacked.png");
     }
     [workspace setFrameSize:NSMakeSize(1024,700)];
     Check(NSEqualSizes(workspace.frame.size, workspace.bounds.size));
