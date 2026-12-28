@@ -8,14 +8,15 @@ static void PumpEvents(double seconds) {
     }
 }
 
-// Render native AppKit controls directly at two pixels per point.
+// Render native AppKit controls directly. Higher density is useful for article screenshots.
 static void Capture(NSView *view, NSURL *directory, NSString *name) {
     if (!directory) return;
     [view layoutSubtreeIfNeeded];
     PumpEvents(.25);
     NSSize size = view.bounds.size;
+    double density = MIN(4, MAX(2, [NSProcessInfo.processInfo.environment[@"PILNIGS_CAPTURE_SCALE"] doubleValue]));
     NSBitmapImageRep *image = [[NSBitmapImageRep alloc] initWithBitmapDataPlanes:NULL
-        pixelsWide:round(size.width*2) pixelsHigh:round(size.height*2) bitsPerSample:8
+        pixelsWide:round(size.width*density) pixelsHigh:round(size.height*density) bitsPerSample:8
         samplesPerPixel:4 hasAlpha:YES isPlanar:NO colorSpaceName:NSDeviceRGBColorSpace
         bytesPerRow:0 bitsPerPixel:0];
     image.size = size;
